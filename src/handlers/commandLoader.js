@@ -249,9 +249,15 @@ const registeredNames = new Set();
             let commandsToRegister = commands;
             
             if (commands.length > MAX_COMMANDS) {
-                logger.warn(`Command count (${commands.length}) exceeds Discord limit (${MAX_COMMANDS}), truncating...`);
-                commandsToRegister = commands.slice(0, MAX_COMMANDS);
-                logger.info(`Truncated to ${commandsToRegister.length} commands for registration`);
+                logger.warn(`Command count (${commands.length}) exceeds Discord limit (${MAX_COMMANDS}), prioritizing essential commands...`);
+                const deprioritized = new Set([
+                    'baseconvert', 'hexcolor', 'unixtime', 'generatepassword',
+                    'shorten', 'firstmsg', 'wipedata', 'bug', 'support', 'overview'
+                ]);
+                const prioritized = commands.filter(cmd => !deprioritized.has(cmd.name));
+                const fallback = commands.filter(cmd => deprioritized.has(cmd.name));
+                commandsToRegister = [...prioritized, ...fallback].slice(0, MAX_COMMANDS);
+                logger.info(`Selected ${commandsToRegister.length} prioritized commands for registration`);
             }
             
             if (process.env.NODE_ENV !== 'production') {

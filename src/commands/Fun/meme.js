@@ -55,10 +55,11 @@ export default {
     );
 
     const embed = await fetchMemeEmbed();
-    const msg = await InteractionHelper.safeEditReply(interaction, {
+    await InteractionHelper.safeEditReply(interaction, {
       embeds: [embed],
       components: [row],
     });
+    const msg = await interaction.fetchReply();
 
     const collector = msg.createMessageComponentCollector({
       componentType: ComponentType.Button,

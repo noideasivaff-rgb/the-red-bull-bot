@@ -99,7 +99,7 @@ export default {
       )
     );
 
-    const msg = await InteractionHelper.safeEditReply(interaction, {
+    await InteractionHelper.safeEditReply(interaction, {
       embeds: [
         createEmbed({
           title: `🧠 Trivia (${item.category})`,
@@ -109,6 +109,7 @@ export default {
       ],
       components: [row],
     });
+    const msg = await interaction.fetchReply();
 
     const collector = msg.createMessageComponentCollector({
       componentType: ComponentType.Button,

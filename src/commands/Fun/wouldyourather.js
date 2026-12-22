@@ -45,10 +45,11 @@ export default {
       new ButtonBuilder().setCustomId('wyr_b').setLabel('Option B').setEmoji('🅱️').setStyle(ButtonStyle.Danger)
     );
 
-    const msg = await InteractionHelper.safeEditReply(interaction, {
+    await InteractionHelper.safeEditReply(interaction, {
       embeds: [buildEmbed()],
       components: [row],
     });
+    const msg = await interaction.fetchReply();
 
     const collector = msg.createMessageComponentCollector({
       componentType: ComponentType.Button,

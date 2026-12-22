@@ -110,10 +110,11 @@ export default {
       return `❌ ${playerX.username}  vs  ⭕ ${vsBot ? 'Bot' : playerO.username}\n\nCurrent turn: **${currentName}** (${turn === 'X' ? '❌' : '⭕'})`;
     };
 
-    const msg = await InteractionHelper.safeEditReply(interaction, {
+    await InteractionHelper.safeEditReply(interaction, {
       embeds: [createEmbed({ title: '🎮 Tic-Tac-Toe', description: getStatusDesc(null), color: 'primary' })],
       components: buildRows(board),
     });
+    const msg = await interaction.fetchReply();
 
     const collector = msg.createMessageComponentCollector({
       componentType: ComponentType.Button,

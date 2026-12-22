@@ -59,10 +59,11 @@ export default {
       ? 'Pick your move below!'
       : `Both **${challenger.username}** and **${opponent.username}**, pick your secret move below!`;
 
-    const msg = await InteractionHelper.safeEditReply(interaction, {
+    await InteractionHelper.safeEditReply(interaction, {
       embeds: [createEmbed({ title, description: desc, color: 'primary' })],
       components: [row],
     });
+    const msg = await interaction.fetchReply();
 
     const picks = new Map();
     const collector = msg.createMessageComponentCollector({

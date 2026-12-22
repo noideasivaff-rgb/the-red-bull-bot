@@ -71,7 +71,7 @@ export default {
     const choice = interaction.options.getString('choice') || 'random';
     const first = pickPrompt(choice);
 
-    const msg = await InteractionHelper.safeEditReply(interaction, {
+    await InteractionHelper.safeEditReply(interaction, {
       embeds: [
         createEmbed({
           title: first.type,
@@ -82,6 +82,7 @@ export default {
       ],
       components: [buildButtons()],
     });
+    const msg = await interaction.fetchReply();
 
     const collector = msg.createMessageComponentCollector({
       componentType: ComponentType.Button,

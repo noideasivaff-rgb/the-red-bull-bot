@@ -1,8 +1,8 @@
 import { SlashCommandBuilder, MessageFlags } from 'discord.js';
-import { getVoiceConnection } from '@discordjs/voice';
 import { successEmbed, errorEmbed } from '../../utils/embeds.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { logger } from '../../utils/logger.js';
+import { disconnect247Voice } from '../../utils/voice247.js';
 
 export default {
     data: new SlashCommandBuilder()
@@ -16,19 +16,16 @@ export default {
         try {
             await InteractionHelper.safeDefer(interaction, { flags: MessageFlags.Ephemeral });
 
-            const connection = getVoiceConnection(interaction.guild.id);
+            const channelId = disconnect247Voice(interaction.guild.id);
 
-            if (!connection) {
+            if (!channelId) {
                 return await InteractionHelper.safeEditReply(interaction, {
                     embeds: [errorEmbed('Not Connected', 'I am not in any voice channel right now!')]
                 });
             }
 
-            const channelId = connection.joinConfig?.channelId;
-            const channel = channelId ? interaction.guild.channels.cache.get(channelId) : null;
+            const channel = interaction.guild.channels.cache.get(channelId);
             const channelName = channel?.name || 'the voice channel';
-
-            connection.destroy();
 
             logger.info(`Left voice channel`, {
                 channelId,

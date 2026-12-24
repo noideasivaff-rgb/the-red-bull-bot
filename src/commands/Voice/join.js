@@ -1,13 +1,13 @@
 import { SlashCommandBuilder, MessageFlags } from 'discord.js';
-import { joinVoiceChannel } from '@discordjs/voice';
 import { successEmbed, errorEmbed } from '../../utils/embeds.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { logger } from '../../utils/logger.js';
+import { connect247Voice } from '../../utils/voice247.js';
 
 export default {
     data: new SlashCommandBuilder()
         .setName('join')
-        .setDescription('Bot joins your voice channel')
+        .setDescription('Bot joins your voice channel (24/7 auto-reconnect enabled)')
         .setDMPermission(false),
 
     category: 'Voice',
@@ -31,13 +31,9 @@ export default {
                 });
             }
 
-            joinVoiceChannel({
-                channelId: channel.id,
-                guildId: interaction.guild.id,
-                adapterCreator: interaction.guild.voiceAdapterCreator,
-            });
+            await connect247Voice(interaction.client, interaction.guild.id, channel.id);
 
-            logger.info(`Joined voice channel`, {
+            logger.info(`Joined voice channel (24/7 mode)`, {
                 channelId: channel.id,
                 channelName: channel.name,
                 guildId: interaction.guild.id,
@@ -45,7 +41,7 @@ export default {
             });
 
             await InteractionHelper.safeEditReply(interaction, {
-                embeds: [successEmbed('Joined!', `Successfully joined **${channel.name}**!`)]
+                embeds: [successEmbed('Joined (24/7 Mode)!', `Successfully joined **${channel.name}** with auto-reconnect enabled!`)]
             });
         } catch (error) {
             logger.error('Error in join command:', error);
